@@ -1,7 +1,5 @@
 package finaltask.sorting;
 
-import finaltask.core.SortResult;
-
 public class BubbleSort implements SortAlgorithm {
     @Override
     public String name() {
@@ -9,14 +7,9 @@ public class BubbleSort implements SortAlgorithm {
     }
 
     @Override
-    public void sort(int[] data) {
-        sortWithMetrics(data);
-    }
-
-    public SortResult sortWithMetrics(int[] data) {
+    public SortMetrics sortWithMetrics(int[] data) {
         if (data == null || data.length < 2) {
-            int len = data == null ? 0 : data.length;
-            return new SortResult(name(), len, 0L, 0L, 0L);
+            return new SortMetrics(0L, 0L, 0L);
         }
 
         long comparisons = 0L;
@@ -41,7 +34,6 @@ public class BubbleSort implements SortAlgorithm {
             }
         }
 
-        long elapsedNanos = System.nanoTime() - start;
-        return new SortResult(name(), n, elapsedNanos, comparisons, swaps);
+        return new SortMetrics(System.nanoTime() - start, comparisons, swaps);
     }
 }

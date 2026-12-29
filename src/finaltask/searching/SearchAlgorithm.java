@@ -1,13 +1,11 @@
 package finaltask.searching;
 
-import finaltask.core.SearchResult;
-
 public interface SearchAlgorithm {
     String name();
 
     boolean requiresSortedInput();
 
-    int search(int[] sortedData, int target);
+    SearchMetrics searchWithMetrics(int[] sortedData, int target);
 
-    SearchResult searchWithMetrics(int[] sortedData, int target);
+    record SearchMetrics(int foundIndex, long elapsedNanos, long comparisons) {}
 }

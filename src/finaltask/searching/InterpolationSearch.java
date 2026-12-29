@@ -1,9 +1,6 @@
 package finaltask.searching;
 
-import finaltask.core.SearchResult;
-
 public class InterpolationSearch implements SearchAlgorithm {
-
     @Override
     public String name() {
         return "Interpolation Search";
@@ -15,17 +12,12 @@ public class InterpolationSearch implements SearchAlgorithm {
     }
 
     @Override
-    public int search(int[] sortedData, int target) {
-        return searchWithMetrics(sortedData, target).index();
-    }
-
-    @Override
-    public SearchResult searchWithMetrics(int[] sortedData, int target) {
+    public SearchMetrics searchWithMetrics(int[] sortedData, int target) {
         long comparisons = 0L;
         long start = System.nanoTime();
 
         if (sortedData == null || sortedData.length == 0) {
-            return new SearchResult(name(), 0, target, -1, System.nanoTime() - start, 0L);
+            return new SearchMetrics(-1, System.nanoTime() - start, 0L);
         }
 
         int low = 0;
@@ -33,7 +25,7 @@ public class InterpolationSearch implements SearchAlgorithm {
         int found = -1;
 
         while (low <= high && target >= sortedData[low] && target <= sortedData[high]) {
-            comparisons += 2; // bounds check comparison
+            comparisons += 2;
             if (low == high) {
                 comparisons++;
                 if (sortedData[low] == target) {
@@ -46,7 +38,6 @@ public class InterpolationSearch implements SearchAlgorithm {
             int pos = range == 0
                 ? low
                 : low + (int) (((long) (target - sortedData[low]) * (high - low)) / range);
-
             pos = Math.max(low, Math.min(high, pos));
 
             comparisons++;
@@ -63,6 +54,6 @@ public class InterpolationSearch implements SearchAlgorithm {
             }
         }
 
-        return new SearchResult(name(), sortedData.length, target, found, System.nanoTime() - start, comparisons);
+        return new SearchMetrics(found, System.nanoTime() - start, comparisons);
     }
 }

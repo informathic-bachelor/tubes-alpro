@@ -3,5 +3,7 @@ package finaltask.sorting;
 public interface SortAlgorithm {
     String name();
 
-    void sort(int[] data);
+    SortMetrics sortWithMetrics(int[] data);
+
+    record SortMetrics(long elapsedNanos, long comparisons, long swaps) {}
 }
