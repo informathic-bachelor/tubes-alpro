@@ -2,9 +2,10 @@ package finaltask.core;
 
 public record SearchResult(
     String algorithm,
+    String targetPosition,
     int size,
     int target,
-    int index,
-    long elapsedNanos,
-    long comparisons
+    int foundIndex,
+    long avgElapsedNanos,
+    long avgComparisons
 ) {}
