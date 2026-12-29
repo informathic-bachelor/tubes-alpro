@@ -1,4 +1,4 @@
-package tubesalpro.generator;
+package finaltask.generator;
 
 import java.util.Random;
 

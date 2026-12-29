@@ -1,4 +1,4 @@
-package tubesalpro.generator;
+package finaltask.generator;
 
 public enum CaseStudy {
     STUDENT_MANAGEMENT(1, "Student Management", "IPK * 100", 0, 400),
