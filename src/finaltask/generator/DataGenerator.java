@@ -1,11 +1,12 @@
 package finaltask.generator;
 
+import java.util.Arrays;
 import java.util.Random;
 
 public class DataGenerator {
     public static final int DEFAULT_DATASET_SIZE = 10_000;
     public static final long DEFAULT_SEED = 42L;
-    public static final int[] EXPERIMENT_SIZES = {100, 1000, 5000, 10_000};
+    public static final int[] EXPERIMENT_SIZES = {100, 1_000, 5_000, 10_000};
 
     private final CaseStudy caseStudy;
     private final long seed;
@@ -15,7 +16,7 @@ public class DataGenerator {
     public DataGenerator(CaseStudy caseStudy) {
         this(caseStudy, DEFAULT_SEED, DEFAULT_DATASET_SIZE);
     }
-        
+
     public DataGenerator(CaseStudy caseStudy, long seed, int totalSize) {
         this.caseStudy = caseStudy;
         this.seed = seed;
@@ -23,12 +24,17 @@ public class DataGenerator {
         this.generatedData = generateBaseData();
     }
 
+    public CaseStudy getCaseStudy() {
+        return caseStudy;
+    }
+
     public int[] slicePrefix(int size) {
         if (size <= 0 || size > generatedData.length) {
             throw new IllegalArgumentException(
                 "Slice size must be between 1 and " + generatedData.length + ", got: " + size
-            );        }
-        return java.util.Arrays.copyOf(generatedData, size);
+            );
+        }
+        return Arrays.copyOf(generatedData, size);
     }
 
     private int[] generateBaseData() {
@@ -36,7 +42,7 @@ public class DataGenerator {
         int[] data = new int[totalSize];
         int min = caseStudy.getMinValue();
         int bound = caseStudy.getMaxValue() - min + 1;
-        
+
         for (int i = 0; i < totalSize; i++) {
             data[i] = random.nextInt(bound) + min;
         }
@@ -54,7 +60,7 @@ public class DataGenerator {
         int previewCount = Math.min(20, generatedData.length);
         System.out.print("\n20 Data Pertama: ");
         for (int i = 0; i < previewCount; i++) {
-            System.out.print(generatedData[i] + (i < previewCount - 1 ? " " : ""));        
+            System.out.print(generatedData[i] + (i < previewCount - 1 ? " " : ""));
         }
         System.out.println();
     }
